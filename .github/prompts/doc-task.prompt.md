@@ -13,7 +13,7 @@ Ejecuta el Documentation Agent (MARCO DOC) para generar la documentación técni
 2. Lee la spec aprobada en `.github/specs/${input:featureName}.spec.md`
 3. Revisa el código implementado en `backend/app/` y `frontend/src/`
 4. Genera los siguientes entregables:
-   - Actualiza `README.md` con los cambios del feature
+   - Actualiza `README-Github.md` con los cambios del feature
    - Genera documentación de API: `docs/output/api/api-reference.md`
    - Registra ADRs en `docs/output/adr/architecture_decision_records.md` (si aplica)
    - Genera docs de componentes Frontend: `docs/output/frontend/components/` (si aplica)

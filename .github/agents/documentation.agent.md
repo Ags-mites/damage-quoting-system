@@ -32,7 +32,7 @@ código implementado (rutas, modelos, componentes relevantes)
 
 | Artefacto | Ruta | Cuándo |
 |-----------|------|--------|
-| README.md | `/README.md` | Si hay cambios en stack, endpoints o estructura |
+| README-Github.md | `/README-Github.md` | Si hay cambios en stack, endpoints o estructura |
 | API docs | `docs/output/api/<feature>-api.md` | Siempre que haya endpoints nuevos |
 | ADR | `docs/output/adr/ADR-<NNN>-<titulo>.md` | Si hubo decisiones arquitectónicas |
 | Onboarding guide | `docs/output/onboarding-guide.md` | Solo si se solicita explícitamente |

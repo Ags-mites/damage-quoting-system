@@ -74,7 +74,7 @@ Este documento centraliza los principios y reglas **obligatorias** para garantiz
 
 ### 10. Documentación Técnica (LIN-DEV-009)
 **Objetivo:** Evitar silos de conocimiento atando la documentación directamente al código.
-*   **README y Onboarding:** Todo proyecto debe contar con un `README.md` exhaustivo y un proceso que permita a un desarrollador nuevo ejecutar el sistema en ≤ 1 día.
+*   **README y Onboarding:** Todo proyecto debe contar con un `README-Github.md` exhaustivo y un proceso que permita a un desarrollador nuevo ejecutar el sistema en ≤ 1 día.
 *   **Mantenimiento "In-Pull":** Toda documentación afectada por un código debe modificarse **en el mismo PR** (API, Diagramas, Runbooks).
 *   **Formatos Claros:** Decisiones de diseño en registros de arquitectura (ADRs); diagramas con el *C4 Model*; manuales y *Runbooks* en repositorios productivos para respuesta a incidentes.
 *   **Validación:** Documentación estructurada (ej. OpenAPI/AsyncAPI) debe ser comprobada automáticamente en el Pipeline de CI (linter de contratos).

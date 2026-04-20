@@ -30,7 +30,7 @@ Al copiar `.github/` y `docs/` a un proyecto nuevo, completa estos archivos **en
 
 | # | Archivo | Qué escribir |
 |---|---------|-------------|
-| 1 | `README.md` (raíz del proyecto) | Stack, arquitectura, comandos (`install`, `dev`, `test`, `build`), variables de entorno |
+| 1 | `README-Github.md` (raíz del proyecto) | Stack, arquitectura, comandos (`install`, `dev`, `test`, `build`), variables de entorno |
 | 2 | [[instructions/backend.instructions.md]] | Lenguaje, framework, base de datos, herramientas aprobadas |
 | 3 | [[instructions/frontend.instructions.md]] | Capas, módulos, bounded contexts |
 | 4 | [[copilot-instructions.md#diccionario-de-dominio]] | Términos canónicos del negocio (glosario) |
@@ -212,7 +212,7 @@ Project Root/
 │   └── adr/                         ← Architecture Decision Records
 │
 └── .github/                         ← framework Copilot (auto-contenido para compartir)
-    ├── README.md                    ← este archivo
+    ├──README-Github.md              ← este archivo
     ├── AGENTS.md                    ← reglas críticas para todos los agentes
     ├── copilot-instructions.md      ← siempre activo en Copilot Chat
     │

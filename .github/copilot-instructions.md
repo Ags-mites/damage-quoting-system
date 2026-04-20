@@ -134,4 +134,4 @@ Términos canónicos a usar en specs (ver [[specs/]] en las secciones de requeri
 
 ## Project Overview
 
-Ver [[README.md]] en la raíz del proyecto para stack, arquitectura y estructura de carpetas.
+Ver [[README-Github.md]] en la raíz del proyecto para stack, arquitectura y estructura de carpetas.
