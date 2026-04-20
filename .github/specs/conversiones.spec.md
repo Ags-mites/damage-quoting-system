@@ -150,8 +150,8 @@ CRITERIO-3.1: Paginación básica de 10 registros
 CRITERIO-3.2: Parámetros inválidos de paginación
   Dado que:  un cliente envía page < 1 o limit fuera de rango permitido
   Cuando:    el backend valida parámetros de consulta
-  Entonces:  responde HTTP 422 por validación de FastAPI
-  Y:         no ejecuta consulta en la colección
+  Entonces:  responde HTTP 422 por validación de ASP.NET Core
+  Y:         no ejecuta consulta de persistencia
 ```
 
 **Edge Case** *(si aplica)*
@@ -222,8 +222,8 @@ CRITERIO-4.3: Fase 2 deshabilitada
 #### Entidades afectadas
 | Entidad | Almacén | Cambios | Descripción |
 |---------|---------|---------|-------------|
-| `conversion` | colección `conversiones` | nueva | Registro individual de conversión asociado a un Usuario |
-| `conversion_summary` | agregado calculado | nueva (vista lógica) | Métricas consolidadas para tarjetas KPI del módulo |
+| `conversion` | Domain Entity + DbSet `Conversiones` | nueva | Registro individual de conversión asociado a un Usuario |
+| `conversion_summary` | Proyección EF Core (vista lógica) | nueva (vista lógica) | Métricas consolidadas para tarjetas KPI del módulo |
 
 #### Campos del modelo
 | Campo | Tipo | Obligatorio | Validación | Descripción |
@@ -238,9 +238,9 @@ CRITERIO-4.3: Fase 2 deshabilitada
 | `updated_at` | datetime (UTC) | sí | auto-generado | Timestamp actualización |
 
 #### Índices / Constraints
-- Índice compuesto `{ occurred_at: -1, status: 1 }` para optimizar tendencia y tabla reciente.
-- Índice `{ user_uid: 1 }` para consultas por Usuario.
-- Índice `{ conversion_type: 1 }` para agregación opcional de fase 2 (distribución por tipo).
+- Índice compuesto EF Core sobre `occurred_at` (desc) y `status` para optimizar tendencia y tabla reciente.
+- Índice EF Core sobre `user_uid` para consultas por Usuario.
+- Índice EF Core sobre `conversion_type` para agregación opcional de fase 2 (distribución por tipo).
 
 ### API Endpoints
 
@@ -360,7 +360,7 @@ CRITERIO-4.3: Fase 2 deshabilitada
 - Paquetes nuevos requeridos: ninguno obligatorio para fase 1 (se reutilizan React 19, React Router, CSS Modules y librería de gráficas existente).
 - Servicios externos: Firebase Auth para validar `idToken` y proteger endpoints backend.
 - Impacto en punto de entrada:
-  - Backend: registrar `conversiones_router` en `backend/app/main.py`.
+  - Backend: registrar controller y DI del módulo en el proyecto `.API` (`Program.cs`).
   - Frontend: registrar ruta `/conversiones` en `frontend/src/App.jsx`.
 
 ### Notas de Implementación
@@ -378,11 +378,11 @@ CRITERIO-4.3: Fase 2 deshabilitada
 ### Backend
 
 #### Implementación
-- [ ] Crear `conversiones_model.py` con schemas `ConversionSummaryResponse`, `ConversionTrendResponse`, `ConversionRecentResponse` y documento de conversión
-- [ ] Crear `conversiones_repository.py` con consultas agregadas para resumen, tendencia y recientes paginados
-- [ ] Crear `conversiones_service.py` con reglas de negocio y validaciones de parámetros
-- [ ] Crear `conversiones_router.py` con endpoints `/api/v1/conversiones/summary`, `/trend`, `/recent`
-- [ ] Registrar router en `backend/app/main.py`
+- [ ] Crear entidad de dominio `Conversion` y contratos en `.Domain`
+- [ ] Crear repositorio EF Core y configuraciones `IEntityTypeConfiguration` en `.Infrastructure`
+- [ ] Crear casos de uso/handlers y DTOs de conversiones en `.Application`
+- [ ] Crear controller ASP.NET Core con endpoints `/api/v1/conversiones/summary`, `/trend`, `/recent` en `.API`
+- [ ] Registrar servicios, repositories y controller wiring en `.API/Program.cs`
 - [ ] Implementar endpoint `/api/v1/conversiones/distribution` como alcance opcional de fase 2
 
 #### Tests Backend

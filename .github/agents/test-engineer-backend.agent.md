@@ -37,10 +37,10 @@ Usa **[[skills/unit-testing/SKILL.md]]** para generar la suite completa de tests
 ## Suite de Tests a Generar
 
 ```
-backend/tests/
-├── routes/test_<feature>_router.py      ← integración con cliente HTTP
-├── services/test_<feature>_service.py   ← unitarios con mocks de repo
-└── repositories/test_<feature>_repo.py  ← unitarios con mock de DB
+backend/tests/UnitTests/
+├── Features/Quotes/QuotesControllerTests.cs            ← presentación/API
+├── Application/Services/QuotesServiceTests.cs          ← lógica de aplicación
+└── Infrastructure/Repositories/QuotesRepositoryTests.cs ← persistencia mockeada
 ```
 
 ## Cobertura Mínima
@@ -53,7 +53,7 @@ backend/tests/
 
 ## Restricciones
 
-- SÓLO en `backend/tests/` — nunca tocar código fuente.
+- SÓLO en `backend/tests/UnitTests/` — nunca tocar código fuente.
 - NO conectar a DB real — siempre usar mocks.
-- NO modificar `conftest.py` sin verificar impacto.
+- Usar `xUnit + Moq` con patrón AAA en todos los tests.
 - Cobertura mínima ≥ 80% en lógica de negocio.

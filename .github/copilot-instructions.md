@@ -65,7 +65,7 @@ Este repositorio sigue el flujo **ASDD**: toda funcionalidad nueva se ejecuta en
 ### Instructions (path-scoped)
 | Scope | Ruta | Se aplica a |
 |---|---|---|
-| Backend | [[instructions/backend.instructions.md]] | `backend/**/*.py` |
+| Backend | [[instructions/backend.instructions.md]] | `backend/**/*.cs` |
 | Frontend | [[instructions/frontend.instructions.md]] | `frontend/src/**/*.{js,jsx}` |
 | Tests | [[instructions/tests.instructions.md]] | `backend/tests/**` · `frontend/src/__tests__/**` |
 
@@ -126,7 +126,7 @@ Términos canónicos a usar en specs (ver [[specs/]] en las secciones de requeri
 | `created_at` | Timestamp de creación en UTC | Fecha alta |
 | `updated_at` | Timestamp de última actualización en UTC | Fecha modificación |
 
-**Reglas:** `uid` siempre de Firebase. `FAQ` = par completo. Timestamps en snake_case. `Dashboard` es solo lectura.
+**Reglas:** `uid` siempre de Firebase. `FAQ` = par completo. Timestamps en snake_case mapeados por EF Core a columnas SQL Server/PostgreSQL (`created_at`, `updated_at`). `Dashboard` es solo lectura.
 
 **Consulta esto en:** [[agents/spec-generator.agent.md]] (Fase 1), [[docs/lineamientos/dev-guidelines.md]] (implementación).
 

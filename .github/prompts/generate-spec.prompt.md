@@ -26,7 +26,7 @@ Genera una especificación técnica completa en `.github/specs/` para el siguien
 
 ## La spec debe cubrir:
 - Historias de usuario con criterios de aceptación en Gherkin
-- Modelos de datos (Pydantic + MongoDB)
+- Modelos de datos (Domain Entities + EF Core)
 - Endpoints de API con request/response y errores
 - Diseño Frontend (páginas, componentes, hooks, servicios)
 - Plan de pruebas (backlog de tasks Backend + Frontend + QA)

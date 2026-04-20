@@ -181,7 +181,7 @@ Inyectadas automáticamente por Copilot cuando el archivo activo coincide:
 
 | Archivo activo | Instructions aplicadas |
 |---|---|
-| `backend/**/*.py` (o equivalente) | `instructions/backend.instructions.md` |
+| `backend/**/*.cs` (o equivalente) | `instructions/backend.instructions.md` |
 | `frontend/src/**/*.{js,jsx}` (o equivalente) | `instructions/frontend.instructions.md` |
 | `backend/tests/**` / `frontend/src/__tests__/**` | `instructions/tests.instructions.md` |
 
